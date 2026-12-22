@@ -89,8 +89,8 @@ export function ContactFooter({
                     <span className="text-gradient-brand">thoughtful.</span>
                   </h2>
                   <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted sm:text-[15px]">
-                    Open to software engineering internships, AI systems roles, and full-stack
-                    collaborations.
+                    Open to early graduate software engineering, AI systems, and full-stack roles
+                    starting Spring 2027.
                   </p>
                 </div>
 

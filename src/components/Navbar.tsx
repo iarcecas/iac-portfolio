@@ -1,6 +1,5 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { profile } from '../data/profile';
 
 const navLinks = [
   { id: 'projects', href: '#projects', label: 'Projects' },
@@ -44,18 +43,16 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6">
       <div className="mx-auto max-w-4xl">
-        <div className="liquid-glass-strong relative flex items-center justify-between overflow-hidden rounded-full px-3 py-2 sm:px-4">
-          {/* Crest monogram */}
+        <div className="liquid-glass-strong relative flex items-center justify-between overflow-hidden rounded-full px-4 py-2 sm:px-5">
+          {/* Wordmark */}
           <a
             href="#top"
-            className="group inline-flex items-center gap-2.5 rounded-full pr-2 text-ink transition-colors"
+            className="group inline-flex items-baseline gap-1.5 whitespace-nowrap rounded-full py-1 pr-2 font-display text-[13px] tracking-[-0.015em] text-ink transition-colors hover:text-brand sm:text-sm"
             aria-label="Ignacio Arce Castro — Home"
           >
-            <span className="bg-gradient-brand inline-flex h-8 w-8 items-center justify-center rounded-full font-display text-xs font-semibold tracking-wide text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
-              {profile.monogram}
-            </span>
-            <span className="hidden text-sm font-semibold tracking-[-0.01em] text-ink sm:inline">
-              Ignacio
+            <span className="font-semibold">Ignacio Arce</span>
+            <span className="hidden font-medium text-muted transition-colors group-hover:text-brand sm:inline">
+              Portfolio
             </span>
           </a>
 

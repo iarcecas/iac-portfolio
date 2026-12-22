@@ -68,7 +68,7 @@ export function Hero({ projects, onInspectProject }: HeroProps) {
               <span className="animate-soft-pulse absolute inline-flex h-full w-full rounded-full bg-brand" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
             </span>
-            <span>Open to SWE &amp; AI Internships</span>
+            <span>Open to New Grad SWE &amp; AI Roles</span>
             <span className="text-muted/50" aria-hidden="true">
               ·
             </span>
