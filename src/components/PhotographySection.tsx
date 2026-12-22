@@ -1,7 +1,8 @@
-import { ArrowUpRight, Camera, Image as ImageIcon } from 'lucide-react';
+import { ArrowUpRight, Camera, Film, Image as ImageIcon, Maximize2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { profile } from '../data/profile';
 import type { PhotoItem } from '../types/photo';
+import { formatPhotoTitle, getHoverMetaLine } from '../utils/photoMeta';
 import { LiquidGlassCard } from './LiquidGlassCard';
 import { PhotoLightbox } from './PhotoLightbox';
 import { Reveal } from './Reveal';
@@ -96,17 +97,91 @@ function buildJustifiedRows(photos: PhotoItem[], containerWidth: number): Comput
   return rows;
 }
 
-function formatExifLine(photo: PhotoItem): string {
-  const parts = [
-    photo.exif.camera,
-    photo.exif.focalLength,
-    photo.exif.aperture,
-    photo.exif.shutter,
-    photo.exif.iso,
-  ].filter((item): item is string => Boolean(item));
-  if (parts.length > 0) return parts.join(' · ');
-  if (photo.exif.dateTaken) return photo.exif.dateTaken;
-  return `${photo.width} × ${photo.height}`;
+interface PhotoTileButtonProps {
+  photo: PhotoItem;
+  index: number;
+  isLoaded: boolean;
+  onLoaded: (id: string) => void;
+  onOpen: (index: number) => void;
+  compactCaption?: boolean;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+function PhotoTileButton({
+  photo,
+  index,
+  isLoaded,
+  onLoaded,
+  onOpen,
+  compactCaption = false,
+  className = '',
+  style,
+}: PhotoTileButtonProps) {
+  const frameNumber = String(index + 1).padStart(2, '0');
+  const title = formatPhotoTitle(photo);
+  const metaLine = getHoverMetaLine(photo);
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(index)}
+      aria-label={`Open photograph ${frameNumber}: ${title}`}
+      style={style}
+      className={`group relative overflow-hidden rounded-2xl border border-ink/10 bg-pearl text-left shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-brand/50 hover:shadow-lg focus-visible:border-brand dark:border-white/15 dark:bg-white/5 ${className}`}
+    >
+      {!isLoaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 animate-pulse bg-pearl dark:bg-white/10"
+        />
+      )}
+
+      <img
+        src={photo.src}
+        alt={title}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => onLoaded(photo.id)}
+        className={`h-full w-full object-cover object-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${
+          isLoaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+
+      {/* Subtle top-right expand affordance on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-slate-950/55 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+      >
+        <Maximize2 className="h-3.5 w-3.5" />
+      </span>
+
+      {/* Floating frosted-glass caption & camera metadata bar */}
+      {compactCaption ? (
+        <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 translate-y-3 rounded-2xl border border-white/25 bg-slate-950/75 px-3 py-2 opacity-0 backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 font-mono text-[10px] font-semibold text-sky-300">
+              {frameNumber}
+            </span>
+            <span className="truncate text-xs font-medium text-white">{title}</span>
+          </div>
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 font-mono text-[10px] leading-snug text-white/85">
+            {metaLine}
+          </p>
+        </div>
+      ) : (
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex translate-y-3 flex-wrap items-center justify-between gap-x-4 gap-y-0.5 rounded-2xl border border-white/25 bg-slate-950/75 px-4 py-2 opacity-0 backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:rounded-full">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 font-mono text-[10px] font-semibold text-sky-300">
+              {frameNumber}
+            </span>
+            <span className="truncate text-xs font-medium text-white">{title}</span>
+          </div>
+          <span className="font-mono text-[10px] text-white/85">{metaLine}</span>
+        </div>
+      )}
+    </button>
+  );
 }
 
 export function PhotographySection({ photos }: PhotographySectionProps) {
@@ -115,7 +190,27 @@ export function PhotographySection({ photos }: PhotographySectionProps) {
   const [loadedIds, setLoadedIds] = useState<Record<string, boolean>>({});
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
+  const handleLoaded = (id: string) => {
+    setLoadedIds((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  };
+
+  // Detect the balanced showcase layout: exactly 1 panoramic/wide photo + 2 vertical photos
+  const showcaseLayout = useMemo(() => {
+    if (photos.length !== 3) return null;
+    const pano = photos.find((p) => p.aspectRatio >= 1.8);
+    const verticals = photos.filter((p) => p.aspectRatio < 1);
+    if (!pano || verticals.length !== 2) return null;
+    return {
+      pano,
+      verticals,
+      orderedPhotos: [pano, verticals[0], verticals[1]],
+    };
+  }, [photos]);
+
+  const orderedPhotos = showcaseLayout ? showcaseLayout.orderedPhotos : photos;
+
   useEffect(() => {
+    if (showcaseLayout) return;
     const element = containerRef.current;
     if (!element) return;
 
@@ -133,11 +228,11 @@ export function PhotographySection({ photos }: PhotographySectionProps) {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [photos.length]);
+  }, [showcaseLayout, photos.length]);
 
   const rows = useMemo(
-    () => buildJustifiedRows(photos, containerWidth),
-    [photos, containerWidth],
+    () => (showcaseLayout ? [] : buildJustifiedRows(orderedPhotos, containerWidth)),
+    [showcaseLayout, orderedPhotos, containerWidth],
   );
   const gap = getGap(containerWidth);
 
@@ -169,7 +264,7 @@ export function PhotographySection({ photos }: PhotographySectionProps) {
 
             {photos.length > 0 && (
               <span className="rounded-full bg-pearl px-3.5 py-1 font-mono text-xs text-muted dark:bg-white/10">
-                {photos.length} photos · newest first
+                {photos.length} frames · click to expand
               </span>
             )}
           </div>
@@ -221,74 +316,132 @@ export function PhotographySection({ photos }: PhotographySectionProps) {
               </div>
             </LiquidGlassCard>
           </Reveal>
-        ) : (
-          /* Dynamic justified-row photo wall */
-          <div ref={containerRef} className="w-full space-y-[10px] sm:space-y-[14px]">
-            {rows.map((row, rowIndex) => (
-              <div
-                key={`row-${rowIndex}`}
-                className="flex items-stretch"
-                style={{ gap: `${gap}px` }}
-              >
-                {row.map((tile) => {
-                  const isLoaded = Boolean(loadedIds[tile.photo.id]);
-                  const frameNumber = String(tile.index + 1).padStart(2, '0');
-                  const exifLine = formatExifLine(tile.photo);
+        ) : showcaseLayout ? (
+          /* Balanced Liquid Glass Bento Showcase: Full-width Panorama + 2 Matched Vertical Frames + Glass Info Card */
+          <Reveal delay={0.06}>
+            <LiquidGlassCard hoverLift={false} className="rounded-[28px] p-3.5 sm:p-5">
+              <div className="space-y-3.5 sm:space-y-4">
+                {/* Row 1: Full-width sweeping panoramic frame (stitched from Lumix GX85 shots) */}
+                <PhotoTileButton
+                  photo={showcaseLayout.pano}
+                  index={0}
+                  isLoaded={Boolean(loadedIds[showcaseLayout.pano.id])}
+                  onLoaded={handleLoaded}
+                  onOpen={setActiveIndex}
+                  className="block w-full"
+                  style={{ aspectRatio: String(showcaseLayout.pano.aspectRatio) }}
+                />
 
-                  return (
-                    <button
-                      key={tile.photo.id}
-                      type="button"
-                      onClick={() => setActiveIndex(tile.index)}
-                      aria-label={`Open photograph ${frameNumber}: ${tile.photo.alt}`}
-                      style={{
-                        width: `${tile.width}px`,
-                        height: `${tile.height}px`,
-                      }}
-                      className="group relative shrink-0 overflow-hidden rounded-2xl border border-ink/10 bg-pearl text-left shadow-md transition-all duration-300 hover:border-brand/50 hover:shadow-xl focus-visible:border-brand dark:border-white/15 dark:bg-white/5"
+                {/* Row 2: Two matched vertical 3:4 frames + companion Liquid Glass editorial tile */}
+                <div className="grid grid-cols-2 items-stretch gap-3.5 lg:grid-cols-3 lg:gap-4">
+                  {showcaseLayout.verticals.map((photo, idx) => (
+                    <PhotoTileButton
+                      key={photo.id}
+                      photo={photo}
+                      index={idx + 1}
+                      isLoaded={Boolean(loadedIds[photo.id])}
+                      onLoaded={handleLoaded}
+                      onOpen={setActiveIndex}
+                      compactCaption
+                      className="aspect-[3/4] h-full w-full"
+                    />
+                  ))}
+
+                  {/* Companion frosted glass gear & archive card aligned flush with the vertical frames */}
+                  <div className="col-span-2 flex h-full flex-col justify-between rounded-2xl border border-ink/10 bg-gradient-to-b from-white/90 to-pearl/80 p-5 shadow-sm dark:border-white/15 dark:from-white/10 dark:to-white/5 lg:col-span-1 lg:p-6">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-mist/80 px-3 py-1 text-[11px] font-semibold text-brand dark:bg-mist/60">
+                        <Film className="h-3 w-3" aria-hidden="true" />
+                        <span>Film &amp; Digital</span>
+                      </span>
+
+                      <h3 className="mt-4 font-display text-2xl font-semibold leading-snug text-ink">
+                        Field Notes
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-muted sm:text-[13px]">
+                        A small selection pairing a stitched panorama with vertical frames — click
+                        any image to view full resolution and camera settings.
+                      </p>
+
+                      <dl className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2.5 border-t border-ink/10 pt-4 text-xs dark:border-white/10 sm:grid-cols-2 lg:grid-cols-1">
+                        <div className="flex items-center justify-between gap-3">
+                          <dt className="shrink-0 text-muted">Digital</dt>
+                          <dd className="whitespace-nowrap font-mono text-[11px] font-medium text-ink">
+                            Lumix GX85
+                          </dd>
+                        </div>
+                        <div className="flex items-center justify-between gap-3">
+                          <dt className="shrink-0 text-muted">35mm Film</dt>
+                          <dd className="whitespace-nowrap font-mono text-[11px] font-medium text-ink">
+                            Canon AL-1 (35mm)
+                          </dd>
+                        </div>
+                        <div className="flex items-center justify-between gap-3">
+                          <dt className="shrink-0 text-muted">Stock</dt>
+                          <dd className="whitespace-nowrap font-mono text-[11px] font-medium text-ink">
+                            Kodak Gold 200
+                          </dd>
+                        </div>
+                        <div className="flex items-center justify-between gap-3">
+                          <dt className="shrink-0 text-muted">Frames</dt>
+                          <dd className="whitespace-nowrap font-mono text-[11px] font-medium text-brand">
+                            01 Pano · 02 Vertical
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+
+                    <a
+                      href={profile.links.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-liquid-primary group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold sm:w-auto lg:w-full"
                     >
-                      {!isLoaded && (
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 animate-pulse bg-pearl dark:bg-white/10"
-                        />
-                      )}
-
-                      <img
-                        src={tile.photo.src}
-                        alt={tile.photo.alt}
-                        loading="lazy"
-                        decoding="async"
-                        onLoad={() =>
-                          setLoadedIds((prev) =>
-                            prev[tile.photo.id] ? prev : { ...prev, [tile.photo.id]: true },
-                          )
-                        }
-                        className={`h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] ${
-                          isLoaded ? 'opacity-100' : 'opacity-0'
-                        }`}
-                      />
-
-                      {/* Floating frosted-glass EXIF caption bar on hover */}
-                      <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 flex translate-y-4 items-center justify-between gap-2 rounded-full border border-white/25 bg-slate-950/70 px-3.5 py-1.5 opacity-0 backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                        <span className="shrink-0 font-mono text-[10px] font-semibold text-sky-300">
-                          {frameNumber}
-                        </span>
-                        <span className="truncate font-mono text-[10px] text-white/90">
-                          {exifLine}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
+                      <span>More on {profile.instagramHandle}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
+            </LiquidGlassCard>
+          </Reveal>
+        ) : (
+          /* Fallback dynamic justified-row photo wall inside matching Liquid Glass frame */
+          <Reveal delay={0.06}>
+            <LiquidGlassCard hoverLift={false} className="rounded-[28px] p-3.5 sm:p-5">
+              <div ref={containerRef} className="w-full space-y-[10px] sm:space-y-[14px]">
+                {rows.map((row, rowIndex) => (
+                  <div
+                    key={`row-${rowIndex}`}
+                    className="flex items-stretch"
+                    style={{ gap: `${gap}px` }}
+                  >
+                    {row.map((tile) => (
+                      <PhotoTileButton
+                        key={tile.photo.id}
+                        photo={tile.photo}
+                        index={tile.index}
+                        isLoaded={Boolean(loadedIds[tile.photo.id])}
+                        onLoaded={handleLoaded}
+                        onOpen={setActiveIndex}
+                        compactCaption={tile.width < 420}
+                        className="shrink-0"
+                        style={{
+                          width: `${tile.width}px`,
+                          height: `${tile.height}px`,
+                        }}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </LiquidGlassCard>
+          </Reveal>
         )}
       </div>
 
       <PhotoLightbox
-        photos={photos}
+        photos={orderedPhotos}
         activeIndex={activeIndex}
         onClose={() => setActiveIndex(null)}
         onChangeIndex={(nextIndex) => setActiveIndex(nextIndex)}

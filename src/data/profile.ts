@@ -25,8 +25,8 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/ignacio-arce-castro/',
     instagram: 'https://www.instagram.com/shots_by_nacho/',
   },
-  gearColophon: 'Lumix GX85 · Canon AL-1 & AE-1 (35mm · Kodak Gold 200)',
-  instagramHandle: '@nanito46',
+  gearColophon: 'Lumix GX85 · Canon AL-1 (35mm · Kodak Gold 200)',
+  instagramHandle: '@shots_by_nacho',
   aboutParagraphs: [
     'I am an Honours Computer Science student specializing in Artificial Intelligence at the University of Guelph (Dean’s Honour List), building software that bridges empirical AI research with reliable, accessible full-stack engineering.',
     'My recent work spans hybrid cloud-local multi-agent LLM orchestration on consumer hardware and compliance-aligned community platforms built in close collaboration with real stakeholders. Away from the keyboard, I enjoy shooting 35mm analog photography.',

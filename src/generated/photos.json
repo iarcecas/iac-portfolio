@@ -1,1 +1,53 @@
-[]
+[
+  {
+    "id": "caminito_rey.jpg",
+    "src": "/photos/caminito_rey.jpg",
+    "filename": "caminito_rey.jpg",
+    "alt": "caminito rey",
+    "width": 2048,
+    "height": 3089,
+    "aspectRatio": 0.663,
+    "sortTimestamp": 1789158540434,
+    "exif": {
+      "camera": "NORITSU KOKI EZ Controller"
+    }
+  },
+  {
+    "id": "nerja_beach.jpg",
+    "src": "/photos/nerja_beach.jpg",
+    "filename": "nerja_beach.jpg",
+    "alt": "nerja beach",
+    "width": 3303,
+    "height": 4399,
+    "aspectRatio": 0.7509,
+    "sortTimestamp": 1787829776000,
+    "exif": {
+      "camera": "Panasonic DMC-GX85",
+      "lens": "LUMIX G 25/F1.7",
+      "focalLength": "25mm",
+      "aperture": "f/16",
+      "shutter": "1/60s",
+      "iso": "ISO 250",
+      "dateTaken": "2026-08-27"
+    }
+  },
+  {
+    "id": "malaga_pano.jpg",
+    "src": "/photos/malaga_pano.jpg",
+    "filename": "malaga_pano.jpg",
+    "alt": "malaga pano",
+    "width": 10704,
+    "height": 4057,
+    "aspectRatio": 2.6384,
+    "sortTimestamp": 1787733453000,
+    "exif": {
+      "camera": "Panasonic DMC-GX85",
+      "lens": "LUMIX G 25/F1.7",
+      "focalLength": "25mm",
+      "aperture": "f/8",
+      "shutter": "1/250s",
+      "iso": "ISO 200",
+      "dateTaken": "2026-08-26"
+    }
+  }
+]

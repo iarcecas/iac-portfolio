@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect } from 'react';
 import type { PhotoItem } from '../types/photo';
+import { formatPhotoTitle, getLightboxMetaEntries } from '../utils/photoMeta';
 import { DARKROOM_EASE } from './Reveal';
 
 interface PhotoLightboxProps {
@@ -43,17 +44,8 @@ export function PhotoLightbox({
     };
   }, [isOpen, activeIndex, photos.length, onClose, onChangeIndex]);
 
-  const exifEntries = activePhoto
-    ? [
-        activePhoto.exif.camera,
-        activePhoto.exif.lens,
-        activePhoto.exif.focalLength,
-        activePhoto.exif.aperture,
-        activePhoto.exif.shutter,
-        activePhoto.exif.iso,
-        activePhoto.exif.dateTaken,
-      ].filter((value): value is string => Boolean(value))
-    : [];
+  const exifEntries = activePhoto ? getLightboxMetaEntries(activePhoto) : [];
+  const activeTitle = activePhoto ? formatPhotoTitle(activePhoto) : '';
 
   return (
     <AnimatePresence>
@@ -66,7 +58,7 @@ export function PhotoLightbox({
           role="dialog"
           aria-modal="true"
           aria-label={`Viewing photograph ${activeIndex + 1} of ${photos.length}`}
-          className="fixed inset-0 z-50 flex flex-col bg-slate-950/88 backdrop-blur-xl"
+          className="fixed inset-0 z-50 flex flex-col bg-slate-950/90 backdrop-blur-xl"
         >
           {/* Top floating bar */}
           <div className="flex items-center justify-between px-5 py-4 sm:px-8">
@@ -78,7 +70,7 @@ export function PhotoLightbox({
                 ·
               </span>
               <span className="hidden max-w-[300px] truncate text-white/80 sm:inline">
-                {activePhoto.alt}
+                {activeTitle}
               </span>
             </div>
 
@@ -115,7 +107,7 @@ export function PhotoLightbox({
               <motion.img
                 key={activePhoto.id}
                 src={activePhoto.src}
-                alt={activePhoto.alt}
+                alt={activeTitle}
                 onClick={(event) => event.stopPropagation()}
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -161,7 +153,7 @@ export function PhotoLightbox({
               )}
             </div>
 
-            <span className="font-mono text-[11px] text-white/60">
+            <span className="rounded-full border border-white/15 bg-black/35 px-3.5 py-1.5 font-mono text-[11px] text-white/80 backdrop-blur-md">
               ESC to close · ← → to navigate
             </span>
           </div>
