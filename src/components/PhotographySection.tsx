@@ -1,7 +1,8 @@
-import { ArrowUpRight, Crosshair, Film } from 'lucide-react';
+import { ArrowUpRight, Camera, Image as ImageIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { profile } from '../data/profile';
 import type { PhotoItem } from '../types/photo';
+import { LiquidGlassCard } from './LiquidGlassCard';
 import { PhotoLightbox } from './PhotoLightbox';
 import { Reveal } from './Reveal';
 
@@ -16,13 +17,6 @@ interface ComputedTile {
   height: number;
 }
 
-const EMPTY_SPROCKETS = Array.from({ length: 24 }, (_, idx) => idx);
-const EMPTY_FRAMES = [
-  { code: '01A', label: '35MM · FILM' },
-  { code: '02A', label: 'DIGITAL' },
-  { code: '03A', label: 'CONTACT SHEET' },
-];
-
 function getTargetRowHeight(containerWidth: number): number {
   if (containerWidth < 560) return 220;
   if (containerWidth < 900) return 270;
@@ -30,7 +24,7 @@ function getTargetRowHeight(containerWidth: number): number {
 }
 
 function getGap(containerWidth: number): number {
-  return containerWidth < 640 ? 10 : 12;
+  return containerWidth < 640 ? 10 : 14;
 }
 
 function buildJustifiedRows(photos: PhotoItem[], containerWidth: number): ComputedTile[][] {
@@ -148,116 +142,88 @@ export function PhotographySection({ photos }: PhotographySectionProps) {
   const gap = getGap(containerWidth);
 
   return (
-    <section id="photography" className="border-b border-hairline py-16 sm:py-20">
+    <section id="photography" className="relative py-10 sm:py-12">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <div className="mb-8 border-b border-hairline pb-5">
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-safelight">
-                  03 · BEYOND THE CODE
-                </p>
-                <h2 className="mt-2 font-serif text-3xl leading-none text-ink sm:text-4xl">
-                  Photography
-                </h2>
-              </div>
-
-              {photos.length > 0 && (
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-                  {String(photos.length).padStart(2, '0')} FRAMES · NEWEST FIRST
-                </p>
-              )}
+          <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/15 bg-mist/60 px-3.5 py-1 text-xs font-semibold text-brand dark:border-brand/25 dark:bg-mist/50">
+                <Camera className="h-3.5 w-3.5" />
+                <span>Outside of Code</span>
+              </span>
+              <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+                Photography
+              </h2>
+              <p className="mt-2 font-mono text-xs text-muted">
+                {profile.gearColophon} ·{' '}
+                <a
+                  href={profile.links.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
+                >
+                  {profile.instagramHandle}
+                </a>
+              </p>
             </div>
 
-            {/* Subtle single-line gear colophon */}
-            <p className="mt-3 font-mono text-[11px] tracking-[0.06em] text-muted">
-              {profile.gearColophon} ·{' '}
-              <a
-                href={profile.links.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-wipe text-amber-safelight hover:text-ink"
-              >
-                {profile.instagramHandle}
-              </a>
-            </p>
+            {photos.length > 0 && (
+              <span className="rounded-full bg-pearl px-3.5 py-1 font-mono text-xs text-muted dark:bg-white/10">
+                {photos.length} photos · newest first
+              </span>
+            )}
           </div>
         </Reveal>
 
         {photos.length === 0 ? (
-          /* Compact, understated contact-sheet empty state */
           <Reveal delay={0.06}>
-            <div className="overflow-hidden rounded-[3px] border border-hairline bg-surface">
-              {/* Subtle moving top film sprocket rail */}
-              <div
-                className="overflow-hidden border-b border-hairline bg-strip py-1.5"
-                aria-hidden="true"
-              >
-                <div className="animate-sprocket-slow">
-                  {[0, 1].map((dup) => (
-                    <div key={`et-${dup}`} className="flex shrink-0 items-center gap-5 pr-5">
-                      {EMPTY_SPROCKETS.map((idx) => (
-                        <span
-                          key={`et-${dup}-${idx}`}
-                          className="h-1.5 w-3 shrink-0 rounded-[1px] border border-hairline bg-canvas"
-                        />
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6">
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-                  {EMPTY_FRAMES.map((frame) => (
-                    <div
-                      key={frame.code}
-                      className="group relative flex aspect-[16/9] flex-col justify-between overflow-hidden rounded-[2px] border border-dashed border-hairline bg-canvas/70 p-3.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-solid hover:border-amber-safelight hover:bg-canvas"
-                    >
-                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-safelight/85">
-                        FRAME {frame.code}
-                      </span>
-
-                      <div className="relative flex items-center justify-center">
-                        <Film
-                          className="h-5 w-5 text-hairline transition-all duration-300 group-hover:scale-75 group-hover:opacity-0"
-                          aria-hidden="true"
-                        />
-                        <Crosshair
-                          className="absolute h-5 w-5 scale-75 text-amber-safelight opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
-                          aria-hidden="true"
-                        />
-                      </div>
-
-                      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted/75">
-                        {frame.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-5 flex flex-col justify-between gap-4 border-t border-hairline pt-5 sm:flex-row sm:items-center">
-                  <p className="font-mono text-[11px] leading-relaxed text-muted">
-                    Gallery auto-populates from <code className="text-amber-safelight">public/photos/</code>{' '}
-                    (drop <code className="text-amber-safelight">.jpg</code> files &amp; rebuild).
-                  </p>
-
-                  <a
-                    href={profile.links.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex shrink-0 items-center gap-2 rounded-[2px] border border-hairline bg-elevated px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-safelight hover:text-amber-safelight"
+            <LiquidGlassCard hoverLift={false} className="rounded-[28px] p-6 sm:p-7">
+              <div className="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {['Landscape & City', 'Street & Light', '35mm Archive'].map((label, idx) => (
+                  <div
+                    key={label}
+                    className="group flex aspect-[16/10] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/15 bg-pearl/55 p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:hover:border-brand/40 dark:hover:bg-white/10"
                   >
-                    <span>Instagram</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                </div>
+                    <span
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 ${
+                        idx === 0
+                          ? 'bg-mist/85 text-brand dark:bg-mist/60'
+                          : idx === 1
+                            ? 'bg-pearl text-ink dark:bg-white/10'
+                            : 'bg-brand-solid/12 text-brand dark:bg-brand-solid/40 dark:text-white'
+                      }`}
+                    >
+                      <ImageIcon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-medium text-muted group-hover:text-ink">
+                      {label}
+                    </span>
+                  </div>
+                ))}
               </div>
-            </div>
+
+              <div className="relative z-10 mt-6 flex flex-col justify-between gap-4 border-t border-ink/10 pt-5 dark:border-white/10 sm:flex-row sm:items-center">
+                <p className="text-xs leading-relaxed text-muted">
+                  Drop <code className="font-mono font-semibold text-brand">.jpg</code> files into{' '}
+                  <code className="font-mono font-semibold text-brand">public/photos/</code> and
+                  rebuild to automatically render a natural-aspect-ratio gallery with EXIF metadata.
+                </p>
+
+                <a
+                  href={profile.links.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="liquid-glass liquid-glass-hover group inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-ink hover:-translate-y-0.5 hover:text-brand"
+                >
+                  <span>Instagram</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </div>
+            </LiquidGlassCard>
           </Reveal>
         ) : (
           /* Dynamic justified-row photo wall */
-          <div ref={containerRef} className="w-full space-y-[10px] sm:space-y-[12px]">
+          <div ref={containerRef} className="w-full space-y-[10px] sm:space-y-[14px]">
             {rows.map((row, rowIndex) => (
               <div
                 key={`row-${rowIndex}`}
@@ -279,12 +245,12 @@ export function PhotographySection({ photos }: PhotographySectionProps) {
                         width: `${tile.width}px`,
                         height: `${tile.height}px`,
                       }}
-                      className="group relative shrink-0 overflow-hidden rounded-[2px] border border-hairline bg-surface text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-amber-safelight focus-visible:border-amber-safelight"
+                      className="group relative shrink-0 overflow-hidden rounded-2xl border border-ink/10 bg-pearl text-left shadow-md transition-all duration-300 hover:border-brand/50 hover:shadow-xl focus-visible:border-brand dark:border-white/15 dark:bg-white/5"
                     >
                       {!isLoaded && (
                         <div
                           aria-hidden="true"
-                          className="absolute inset-0 animate-pulse bg-elevated"
+                          className="absolute inset-0 animate-pulse bg-pearl dark:bg-white/10"
                         />
                       )}
 
@@ -298,26 +264,17 @@ export function PhotographySection({ photos }: PhotographySectionProps) {
                             prev[tile.photo.id] ? prev : { ...prev, [tile.photo.id]: true },
                           )
                         }
-                        className={`h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${
+                        className={`h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] ${
                           isLoaded ? 'opacity-100' : 'opacity-0'
                         }`}
                       />
 
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute left-2.5 top-2.5 h-2.5 w-2.5 border-l border-t border-[#D99B3E] opacity-0 transition-all duration-300 group-hover:left-2 group-hover:top-2 group-hover:opacity-90"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute right-2.5 top-2.5 h-2.5 w-2.5 border-r border-t border-[#D99B3E] opacity-0 transition-all duration-300 group-hover:right-2 group-hover:top-2 group-hover:opacity-90"
-                      />
-
-                      {/* Sleek slide-up EXIF strip on hover */}
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between gap-2 border-t border-[#2F2A24]/90 bg-[#11100E]/92 px-3 py-2 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0">
-                        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D99B3E]">
-                          {frameNumber}A
+                      {/* Floating frosted-glass EXIF caption bar on hover */}
+                      <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 flex translate-y-4 items-center justify-between gap-2 rounded-full border border-white/25 bg-slate-950/70 px-3.5 py-1.5 opacity-0 backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                        <span className="shrink-0 font-mono text-[10px] font-semibold text-sky-300">
+                          {frameNumber}
                         </span>
-                        <span className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-[#EDE7DC]/90">
+                        <span className="truncate font-mono text-[10px] text-white/90">
                           {exifLine}
                         </span>
                       </div>

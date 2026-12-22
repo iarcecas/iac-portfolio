@@ -1,8 +1,8 @@
 import { MotionConfig } from 'framer-motion';
 import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { ContactFooter } from './components/ContactFooter';
-import { FilmStripMarquee } from './components/FilmStripMarquee';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { PhotographySection } from './components/PhotographySection';
@@ -22,29 +22,30 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-canvas text-ink">
-        {/* Fixed subtle SVG film grain overlay */}
-        <div className="film-grain" aria-hidden="true" />
+        {/* Softly drifting burgundy / champagne / glacier liquid light behind frosted glass */}
+        <AmbientBackdrop />
 
-        <Navbar />
+        <div className="relative z-10">
+          <Navbar />
 
-        <main>
-          <Hero
-            projects={projects}
-            onInspectProject={(project) => setSelectedProject(project)}
-          />
-          <FilmStripMarquee />
-          <ProjectsSection
-            projects={projects}
-            onSelectProject={(project) => setSelectedProject(project)}
-          />
-          <AboutSection />
-          <PhotographySection photos={photos} />
-          <ContactFooter
-            themePreference={preference}
-            resolvedTheme={resolvedTheme}
-            onChangeTheme={setPreference}
-          />
-        </main>
+          <main>
+            <Hero
+              projects={projects}
+              onInspectProject={(project) => setSelectedProject(project)}
+            />
+            <ProjectsSection
+              projects={projects}
+              onSelectProject={(project) => setSelectedProject(project)}
+            />
+            <AboutSection />
+            <PhotographySection photos={photos} />
+            <ContactFooter
+              themePreference={preference}
+              resolvedTheme={resolvedTheme}
+              onChangeTheme={setPreference}
+            />
+          </main>
+        </div>
 
         <ProjectDrawer
           project={selectedProject}

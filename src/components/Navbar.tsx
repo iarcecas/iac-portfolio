@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import { profile } from '../data/profile';
 
 const navLinks = [
-  { href: '#projects', label: 'Projects', frame: '01' },
-  { href: '#about', label: 'About', frame: '02' },
-  { href: '#photography', label: 'Photography', frame: '03' },
-  { href: '#contact', label: 'Contact', frame: '04' },
+  { id: 'projects', href: '#projects', label: 'Projects' },
+  { id: 'about', href: '#about', label: 'About' },
+  { id: 'photography', href: '#photography', label: 'Photography' },
+  { id: 'contact', href: '#contact', label: 'Contact' },
 ];
 
 export function Navbar() {
@@ -16,27 +16,22 @@ export function Navbar() {
     damping: 28,
     restDelta: 0.001,
   });
-  const [activeFrame, setActiveFrame] = useState('00');
+  const [activeId, setActiveId] = useState<string>('top');
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   useEffect(() => {
-    const sectionMap: { id: string; frame: string }[] = [
-      { id: 'top', frame: '00' },
-      { id: 'projects', frame: '01' },
-      { id: 'about', frame: '02' },
-      { id: 'photography', frame: '03' },
-      { id: 'contact', frame: '04' },
-    ];
+    const ids = ['top', 'projects', 'about', 'photography', 'contact'];
 
     const handleScroll = () => {
-      const marker = window.scrollY + window.innerHeight * 0.32;
-      let current = '00';
-      for (const section of sectionMap) {
-        const el = document.getElementById(section.id);
+      const marker = window.scrollY + window.innerHeight * 0.34;
+      let current = 'top';
+      for (const id of ids) {
+        const el = document.getElementById(id);
         if (el && el.offsetTop <= marker) {
-          current = section.frame;
+          current = id;
         }
       }
-      setActiveFrame(current);
+      setActiveId(current);
     };
 
     handleScroll();
@@ -44,56 +39,68 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const highlightedId = hoveredId ?? activeId;
+
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/88 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a
-          href="#top"
-          className="group inline-flex items-center gap-2.5 text-ink transition-colors hover:text-amber-safelight"
-          aria-label="Ignacio Arce Castro — Home"
-        >
-          <span
-            className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-hairline bg-surface font-mono text-[10px] font-medium tracking-[0.14em] text-amber-safelight transition-all duration-300 group-hover:border-amber-safelight group-hover:bg-amber-safelight group-hover:text-on-accent"
-            aria-hidden="true"
+    <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6">
+      <div className="mx-auto max-w-4xl">
+        <div className="liquid-glass-strong relative flex items-center justify-between overflow-hidden rounded-full px-3 py-2 sm:px-4">
+          {/* Crest monogram */}
+          <a
+            href="#top"
+            className="group inline-flex items-center gap-2.5 rounded-full pr-2 text-ink transition-colors"
+            aria-label="Ignacio Arce Castro — Home"
           >
-            {profile.monogram}
-          </span>
-          <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-ink sm:inline">
-            {profile.name}
-          </span>
-          <span className="hidden items-center gap-1.5 border-l border-hairline pl-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-amber-safelight/90 md:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-safelight" aria-hidden="true" />
-            <span>IDX {activeFrame}A</span>
-          </span>
-        </a>
+            <span className="bg-gradient-brand inline-flex h-8 w-8 items-center justify-center rounded-full font-display text-xs font-semibold tracking-wide text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
+              {profile.monogram}
+            </span>
+            <span className="hidden text-sm font-semibold tracking-[-0.01em] text-ink sm:inline">
+              Ignacio
+            </span>
+          </a>
 
-        <nav aria-label="Primary navigation" className="flex items-center gap-5 sm:gap-7">
-          {navLinks.map((link) => {
-            const isActive = activeFrame === link.frame;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`link-wipe font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
-                  isActive ? 'text-amber-safelight' : 'text-muted hover:text-ink'
-                }`}
-              >
-                <span className="hidden text-[9px] text-amber-safelight/70 lg:inline">
-                  {link.frame}
-                </span>
-                <span>{link.label}</span>
-              </a>
-            );
-          })}
-        </nav>
+          {/* Navigation pills with gliding liquid-glass active highlight */}
+          <nav
+            aria-label="Primary navigation"
+            onMouseLeave={() => setHoveredId(null)}
+            className="flex items-center gap-0.5 sm:gap-1"
+          >
+            {navLinks.map((link) => {
+              const isHighlighted = highlightedId === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  onMouseEnter={() => setHoveredId(link.id)}
+                  onFocus={() => setHoveredId(link.id)}
+                  className={`relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-4 sm:text-[13px] ${
+                    isHighlighted
+                      ? 'text-brand dark:text-white'
+                      : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  {isHighlighted && (
+                    <motion.span
+                      layoutId="nav-liquid-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-full border border-white/80 bg-mist/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/15 dark:bg-brand-solid/65 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Subtle scroll progress shimmer along the bottom rim */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
+            className="pointer-events-none absolute bottom-0 left-4 right-4 h-[2px] rounded-full bg-gradient-to-r from-brand-solid via-brand to-mist opacity-80"
+          />
+        </div>
       </div>
-
-      {/* Hairline Kodak Gold scroll progress bar */}
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
-        className="h-[2px] w-full bg-amber-safelight"
-      />
     </header>
   );
 }

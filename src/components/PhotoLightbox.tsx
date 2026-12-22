@@ -66,18 +66,18 @@ export function PhotoLightbox({
           role="dialog"
           aria-modal="true"
           aria-label={`Viewing photograph ${activeIndex + 1} of ${photos.length}`}
-          className="fixed inset-0 z-50 flex flex-col bg-[#11100E]/96 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex flex-col bg-slate-950/88 backdrop-blur-xl"
         >
-          {/* Top metadata bar */}
-          <div className="flex items-center justify-between border-b border-[#2F2A24] px-5 py-3.5 sm:px-8">
-            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em]">
-              <span className="text-[#D99B3E]">
+          {/* Top floating bar */}
+          <div className="flex items-center justify-between px-5 py-4 sm:px-8">
+            <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-black/35 px-4 py-1.5 font-mono text-xs text-white backdrop-blur-md">
+              <span className="text-sky-300">
                 {String(activeIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
               </span>
-              <span className="text-[#2F2A24]" aria-hidden="true">
-                |
+              <span className="text-white/30" aria-hidden="true">
+                ·
               </span>
-              <span className="hidden max-w-[320px] truncate text-[#9A9082] sm:inline">
+              <span className="hidden max-w-[300px] truncate text-white/80 sm:inline">
                 {activePhoto.alt}
               </span>
             </div>
@@ -86,16 +86,16 @@ export function PhotoLightbox({
               type="button"
               onClick={onClose}
               aria-label="Close lightbox"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#2F2A24] bg-[#191714] text-[#9A9082] transition-colors hover:border-[#D99B3E] hover:text-[#EDE7DC]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/35 text-white backdrop-blur-md transition-transform hover:scale-105 hover:bg-brand-solid"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          {/* Main high-res stage */}
+          {/* High-res image stage */}
           <div
             onClick={onClose}
-            className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-6 sm:px-14"
+            className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-4 sm:px-16"
           >
             {photos.length > 1 && (
               <button
@@ -105,7 +105,7 @@ export function PhotoLightbox({
                   onChangeIndex((activeIndex - 1 + photos.length) % photos.length);
                 }}
                 aria-label="Previous photograph"
-                className="absolute left-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#2F2A24] bg-[#191714]/90 text-[#EDE7DC] transition-colors hover:border-[#D99B3E] hover:text-[#D99B3E] sm:left-5"
+                className="absolute left-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-md transition-transform hover:scale-105 hover:bg-brand-solid sm:left-6"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -117,11 +117,11 @@ export function PhotoLightbox({
                 src={activePhoto.src}
                 alt={activePhoto.alt}
                 onClick={(event) => event.stopPropagation()}
-                initial={{ opacity: 0, scale: 0.985 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.985 }}
+                exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.25, ease: DARKROOM_EASE }}
-                className="max-h-[calc(100vh-11rem)] max-w-full rounded-[2px] border border-[#2F2A24] bg-[#191714] object-contain"
+                className="max-h-[calc(100vh-11rem)] max-w-full rounded-2xl border border-white/15 object-contain shadow-2xl"
               />
             </AnimatePresence>
 
@@ -133,25 +133,25 @@ export function PhotoLightbox({
                   onChangeIndex((activeIndex + 1) % photos.length);
                 }}
                 aria-label="Next photograph"
-                className="absolute right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#2F2A24] bg-[#191714]/90 text-[#EDE7DC] transition-colors hover:border-[#D99B3E] hover:text-[#D99B3E] sm:right-5"
+                className="absolute right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-md transition-transform hover:scale-105 hover:bg-brand-solid sm:right-6"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
             )}
           </div>
 
-          {/* Bottom EXIF strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2F2A24] bg-[#151310] px-5 py-3 sm:px-8">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9A9082]">
+          {/* Bottom frosted EXIF caption pill */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
+            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-white/15 bg-black/35 px-4 py-1.5 font-mono text-[11px] text-white/90 backdrop-blur-md">
               {exifEntries.length > 0 ? (
                 exifEntries.map((entry, idx) => (
-                  <span key={`${entry}-${idx}`} className="inline-flex items-center gap-3">
+                  <span key={`${entry}-${idx}`} className="inline-flex items-center gap-2.5">
                     {idx > 0 && (
-                      <span className="text-[#2F2A24]" aria-hidden="true">
+                      <span className="text-white/35" aria-hidden="true">
                         ·
                       </span>
                     )}
-                    <span className="text-[#EDE7DC]/90">{entry}</span>
+                    <span>{entry}</span>
                   </span>
                 ))
               ) : (
@@ -161,7 +161,7 @@ export function PhotoLightbox({
               )}
             </div>
 
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9A9082]">
+            <span className="font-mono text-[11px] text-white/60">
               ESC to close · ← → to navigate
             </span>
           </div>

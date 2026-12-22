@@ -13,8 +13,8 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { profile } from '../data/profile';
 import type { ResolvedTheme, ThemePreference } from '../hooks/useTheme';
+import { LiquidGlassCard } from './LiquidGlassCard';
 import { DARKROOM_EASE, Reveal } from './Reveal';
-import { SpotlightCard } from './SpotlightCard';
 
 interface ContactFooterProps {
   themePreference: ThemePreference;
@@ -75,32 +75,32 @@ export function ContactFooter({
 
   return (
     <>
-      <section id="contact" className="py-20 sm:py-24">
+      <section id="contact" className="relative py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
-            <SpotlightCard className="overflow-hidden rounded-[3px] border border-hairline bg-surface p-6 transition-colors duration-300 hover:border-amber-safelight/80 sm:p-10">
+            <LiquidGlassCard hoverLift={false} className="rounded-[32px] p-7 sm:p-11">
               <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-safelight">
-                    04 · CONTACT
-                  </p>
-                  <h2 className="mt-2 font-serif text-4xl leading-none text-ink sm:text-5xl">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-mist/60 px-3.5 py-1 text-xs font-semibold tracking-wide text-brand dark:border-brand/25 dark:bg-mist/50">
+                    Contact
+                  </span>
+                  <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-[2.6rem]">
                     Let&rsquo;s build something{' '}
-                    <span className="italic text-amber-safelight">thoughtful.</span>
+                    <span className="text-gradient-brand">thoughtful.</span>
                   </h2>
-                  <p className="mt-3 max-w-lg font-sans text-sm leading-relaxed text-muted sm:text-[15px]">
+                  <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted sm:text-[15px]">
                     Open to software engineering internships, AI systems roles, and full-stack
                     collaborations.
                   </p>
                 </div>
 
-                {/* Email strip + tactile COPY -> COPIED button */}
-                <div className="flex flex-wrap items-center gap-2.5">
+                {/* Email pill + glossy liquid Copy button */}
+                <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${profile.email}`}
-                    className="group/mail inline-flex items-center gap-2.5 rounded-[2px] border border-hairline bg-canvas px-4 py-2.5 font-mono text-xs tracking-[0.04em] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-safelight hover:text-amber-safelight"
+                    className="liquid-glass liquid-glass-hover group inline-flex items-center gap-2.5 rounded-full px-5 py-3 font-mono text-xs font-medium text-ink hover:-translate-y-0.5 hover:text-brand"
                   >
-                    <Mail className="h-3.5 w-3.5 text-amber-safelight transition-transform duration-300 group-hover/mail:scale-110" />
+                    <Mail className="h-4 w-4 text-brand" />
                     <span>{profile.email}</span>
                   </a>
 
@@ -108,36 +108,32 @@ export function ContactFooter({
                     type="button"
                     onClick={handleCopyEmail}
                     aria-live="polite"
-                    className={`inline-flex min-w-[96px] items-center justify-center rounded-[2px] border px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-300 active:scale-95 ${
-                      copied
-                        ? 'border-amber-safelight bg-amber-safelight text-on-accent'
-                        : 'border-hairline bg-elevated text-ink hover:-translate-y-0.5 hover:border-amber-safelight hover:text-amber-safelight'
-                    }`}
+                    className="btn-liquid-primary inline-flex min-w-[110px] items-center justify-center rounded-full px-5 py-3 text-xs font-semibold active:scale-95"
                   >
                     <AnimatePresence mode="wait" initial={false}>
                       {copied ? (
                         <motion.span
                           key="copied"
-                          initial={{ opacity: 0, y: 4 }}
+                          initial={{ opacity: 0, y: 5 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -4 }}
+                          exit={{ opacity: 0, y: -5 }}
                           transition={{ duration: 0.16, ease: DARKROOM_EASE }}
                           className="inline-flex items-center gap-1.5"
                         >
                           <Check className="h-3.5 w-3.5" />
-                          <span>COPIED</span>
+                          <span>Copied!</span>
                         </motion.span>
                       ) : (
                         <motion.span
                           key="copy"
-                          initial={{ opacity: 0, y: 4 }}
+                          initial={{ opacity: 0, y: 5 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -4 }}
+                          exit={{ opacity: 0, y: -5 }}
                           transition={{ duration: 0.16, ease: DARKROOM_EASE }}
                           className="inline-flex items-center gap-1.5"
                         >
                           <Copy className="h-3.5 w-3.5" />
-                          <span>COPY</span>
+                          <span>Copy</span>
                         </motion.span>
                       )}
                     </AnimatePresence>
@@ -145,67 +141,58 @@ export function ContactFooter({
                 </div>
               </div>
 
-              {/* Social links row */}
-              <div className="relative z-10 mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-hairline pt-6">
+              {/* Social glass pills */}
+              <div className="relative z-10 mt-8 flex flex-wrap items-center gap-3 border-t border-ink/10 pt-6 dark:border-white/10">
                 <a
                   href={profile.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-wipe group/social font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-ink"
+                  className="liquid-glass liquid-glass-hover inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-ink hover:-translate-y-0.5 hover:text-brand"
                 >
-                  <Linkedin className="h-3.5 w-3.5 text-amber-safelight transition-transform duration-300 group-hover/social:-translate-y-0.5" />
+                  <Linkedin className="h-3.5 w-3.5 text-brand" />
                   <span>LinkedIn</span>
                 </a>
                 <a
                   href={profile.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-wipe group/social font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-ink"
+                  className="liquid-glass liquid-glass-hover inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-ink hover:-translate-y-0.5 hover:text-brand"
                 >
-                  <Github className="h-3.5 w-3.5 text-amber-safelight transition-transform duration-300 group-hover/social:-translate-y-0.5" />
+                  <Github className="h-3.5 w-3.5 text-brand" />
                   <span>GitHub</span>
                 </a>
                 <a
                   href={profile.links.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-wipe group/social font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-ink"
+                  className="liquid-glass liquid-glass-hover inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-ink hover:-translate-y-0.5 hover:text-brand"
                 >
-                  <Instagram className="h-3.5 w-3.5 text-amber-safelight transition-transform duration-300 group-hover/social:-translate-y-0.5" />
+                  <Instagram className="h-3.5 w-3.5 text-brand" />
                   <span>Instagram</span>
                 </a>
               </div>
-            </SpotlightCard>
+            </LiquidGlassCard>
           </Reveal>
         </div>
       </section>
 
-      <footer className="border-t border-hairline bg-canvas py-8">
+      <footer className="relative pb-8 pt-2">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 sm:flex-row sm:px-8">
-          <div className="flex flex-col items-center gap-2 sm:items-start">
-            <p className="font-mono text-[11px] tracking-[0.1em] text-muted">
-              © 2026 Ignacio Arce Castro · Toronto, ON
-            </p>
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted/80">
-              <span
-                className="inline-flex h-4 w-6 items-center justify-center rounded-[1px] border border-hairline bg-surface"
-                aria-hidden="true"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-safelight/85" />
-              </span>
-              <span>TORONTO · PORTFOLIO</span>
-            </div>
-          </div>
+          <p className="text-xs font-medium text-muted">
+            © 2026 Ignacio Arce Castro · Toronto, ON
+          </p>
 
-          {/* System-aware Theme Switch with sliding amber highlight */}
+          {/* Bottom Liquid Glass Theme Switch (System / Light / Dark) */}
           <div className="flex items-center gap-3">
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:inline">
-              {themePreference === 'system' ? `AUTO (${resolvedTheme})` : 'THEME'}
+            <span className="hidden text-xs font-medium text-muted sm:inline">
+              {themePreference === 'system'
+                ? `Auto (${resolvedTheme === 'dark' ? 'Dark' : 'Light'})`
+                : 'Appearance'}
             </span>
             <div
               role="radiogroup"
               aria-label="Color theme preference"
-              className="inline-flex items-center rounded-[2px] border border-hairline bg-surface p-0.5"
+              className="liquid-glass-strong inline-flex items-center rounded-full p-1"
             >
               {THEME_OPTIONS.map(({ value, label, icon: Icon }) => {
                 const isActive = themePreference === value;
@@ -216,19 +203,19 @@ export function ContactFooter({
                     role="radio"
                     aria-checked={isActive}
                     onClick={() => onChangeTheme(value)}
-                    className={`relative inline-flex items-center gap-1.5 rounded-[2px] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
-                      isActive ? 'text-on-accent' : 'text-muted hover:text-ink'
+                    className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                      isActive ? 'text-white' : 'text-muted hover:text-ink'
                     }`}
                   >
                     {isActive && (
                       <motion.span
-                        layoutId="footer-theme-pill"
-                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-[2px] bg-amber-safelight"
+                        layoutId="footer-liquid-theme-pill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        className="bg-gradient-brand absolute inset-0 rounded-full shadow-sm"
                         aria-hidden="true"
                       />
                     )}
-                    <Icon className="relative z-10 h-3 w-3" aria-hidden="true" />
+                    <Icon className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
                     <span className="relative z-10">{label}</span>
                   </button>
                 );
