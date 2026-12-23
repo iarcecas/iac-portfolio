@@ -359,8 +359,8 @@ export function PhotographySection({ photos }: PhotographySectionProps) {
                         Field Notes
                       </h3>
                       <p className="mt-2 text-xs leading-relaxed text-muted sm:text-[13px]">
-                        A small selection pairing a stitched panorama with vertical frames — click
-                        any image to view full resolution and camera settings.
+                        A few shots from southern Spain — click any photo to view it full size with
+                        camera details.
                       </p>
 
                       <dl className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2.5 border-t border-ink/10 pt-4 text-xs dark:border-white/10 sm:grid-cols-2 lg:grid-cols-1">

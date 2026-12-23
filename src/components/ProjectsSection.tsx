@@ -23,8 +23,7 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
               </h2>
             </div>
             <p className="max-w-sm text-sm text-muted">
-              Click any project to explore its system architecture, methodology, and empirical
-              results.
+              Click any project to see what it does, how it&rsquo;s built, and the results.
             </p>
           </div>
         </Reveal>
@@ -71,7 +70,7 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
                       </a>
                     )}
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-brand transition-all duration-300 group-hover:bg-brand-solid group-hover:text-white dark:border-white/15 dark:bg-white/10 dark:group-hover:bg-brand-solid dark:group-hover:text-white">
-                      <span>Case Study</span>
+                      <span>Details</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
                   </div>

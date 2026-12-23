@@ -61,7 +61,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-brand">
-                  Technical Overview
+                  Project Details
                 </span>
               </div>
 
@@ -114,7 +114,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               {project.metrics && project.metrics.length > 0 && (
                 <div className="mt-7">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-brand">
-                    Empirical Results
+                    Key Results
                   </h3>
                   <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {project.metrics.map((metric) => (
@@ -136,7 +136,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               {project.highlights && project.highlights.length > 0 && (
                 <div className="mt-7">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-brand">
-                    Delivery Highlights
+                    Highlights
                   </h3>
                   <ul className="mt-3 space-y-2.5">
                     {project.highlights.map((item) => (
@@ -158,7 +158,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               {/* Architecture */}
               <div className="mt-7">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-brand">
-                  Architecture &amp; Methodology
+                  How It Works
                 </h3>
                 <ul className="mt-3 space-y-2.5">
                   {project.architecture.map((step, index) => (
@@ -178,7 +178,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               {/* Stack */}
               <div className="mt-7">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-brand">
-                  Technologies
+                  Tools Used
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {project.tech.map((tech) => (
@@ -203,7 +203,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                       className="liquid-glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-ink hover:text-brand"
                     >
                       <Github className="h-4 w-4" />
-                      <span>Source Code</span>
+                      <span>GitHub</span>
                     </a>
                   )}
                   {project.liveUrl && (

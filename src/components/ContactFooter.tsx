@@ -85,12 +85,11 @@ export function ContactFooter({
                     Contact
                   </span>
                   <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink sm:text-[2.6rem]">
-                    Let&rsquo;s build something{' '}
-                    <span className="text-gradient-brand">thoughtful.</span>
+                    Let&rsquo;s get in <span className="text-gradient-brand">touch.</span>
                   </h2>
                   <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted sm:text-[15px]">
-                    Open to early graduate software engineering, AI systems, and full-stack roles
-                    starting Spring 2027.
+                    Looking for new grad software engineering, AI, and full-stack roles starting
+                    Spring 2027.
                   </p>
                 </div>
 

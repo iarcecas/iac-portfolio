@@ -229,22 +229,22 @@ export function Hero({ projects, onInspectProject }: HeroProps) {
                       CIS*4900 · Senior Capstone Research
                     </span>
                     <h2 className="mt-3 font-display text-xl font-semibold leading-snug text-ink sm:text-[1.35rem]">
-                      Hybrid Cloud-Local Multi-Agent LLM Orchestration
+                      Hybrid Cloud &amp; Local AI Agent Pipeline
                     </h2>
                     <p className="mt-2 text-xs leading-relaxed text-muted">
-                      Benchmarking cloud LLMs against 4-bit local{' '}
-                      <code className="font-mono text-ink">gemma3</code> on consumer hardware with
-                      CodeCarbon tracking.
+                      Pairing paid cloud AI models with a local{' '}
+                      <code className="font-mono text-ink">gemma3</code> model on a regular laptop
+                      to lower costs and track energy use.
                     </p>
 
                     <div className="mt-4 grid grid-cols-3 gap-2">
                       <div className="rounded-2xl border border-ink/5 bg-gradient-to-b from-white/90 to-pearl/80 p-3 dark:border-white/10 dark:from-white/10 dark:to-white/5">
                         <p className="text-gradient-brand font-mono text-base font-semibold">270</p>
-                        <p className="mt-0.5 text-[10px] leading-tight text-muted">Trials run</p>
+                        <p className="mt-0.5 text-[10px] leading-tight text-muted">Test runs</p>
                       </div>
                       <div className="rounded-2xl border border-ink/5 bg-gradient-to-b from-white/90 to-pearl/80 p-3 dark:border-white/10 dark:from-white/10 dark:to-white/5">
                         <p className="text-gradient-brand font-mono text-base font-semibold">-53.7%</p>
-                        <p className="mt-0.5 text-[10px] leading-tight text-muted">Max API cost</p>
+                        <p className="mt-0.5 text-[10px] leading-tight text-muted">Lower API cost</p>
                       </div>
                       <div className="rounded-2xl border border-ink/5 bg-gradient-to-b from-white/90 to-pearl/80 p-3 dark:border-white/10 dark:from-white/10 dark:to-white/5">
                         <p className="text-gradient-brand font-mono text-base font-semibold">56.7%</p>
@@ -257,7 +257,7 @@ export function Hero({ projects, onInspectProject }: HeroProps) {
                       onClick={() => projects[0] && onInspectProject(projects[0])}
                       className="group mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-opacity hover:opacity-80"
                     >
-                      <span>Inspect architecture &amp; benchmarks</span>
+                      <span>See how it works</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </button>
                   </motion.div>
@@ -272,14 +272,14 @@ export function Hero({ projects, onInspectProject }: HeroProps) {
                     transition={{ duration: 0.24, ease: DARKROOM_EASE }}
                   >
                     <span className="inline-flex rounded-full bg-mist/80 px-3 py-1 text-[11px] font-semibold text-brand dark:bg-mist/60">
-                      CIS*3750 · Community-Engaged Engineering
+                      CIS*3750 · Community Project
                     </span>
                     <h2 className="mt-3 font-display text-xl font-semibold leading-snug text-ink sm:text-[1.35rem]">
                       Volunteer Management Platform — United Way
                     </h2>
                     <p className="mt-2 text-xs leading-relaxed text-muted">
-                      Built in a 4-person engineering team with live stakeholder usability testing
-                      and full regulatory compliance.
+                      Built in a 4-person student team with live testing alongside United Way staff
+                      and accessible, privacy-safe sign-up flows.
                     </p>
 
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -300,7 +300,7 @@ export function Hero({ projects, onInspectProject }: HeroProps) {
                       onClick={() => projects[1] && onInspectProject(projects[1])}
                       className="group mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-opacity hover:opacity-80"
                     >
-                      <span>Inspect delivery &amp; workflows</span>
+                      <span>See project details</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </button>
                   </motion.div>
@@ -342,7 +342,7 @@ export function Hero({ projects, onInspectProject }: HeroProps) {
                       href="#about"
                       className="group inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-brand transition-opacity hover:opacity-80"
                     >
-                      <span>Explore full technical stack</span>
+                      <span>See my skills</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </a>
                   </motion.div>

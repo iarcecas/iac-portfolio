@@ -117,12 +117,11 @@ export function AboutSection() {
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="font-display text-xl font-semibold text-ink">Technical Toolkit</h3>
                     <span className="rounded-full bg-pearl px-3 py-1 font-mono text-xs text-muted dark:bg-white/10">
-                      {visibleSkills.length} technologies
+                      {visibleSkills.length} tools
                     </span>
                   </div>
                   <p className="mt-1.5 text-xs text-muted">
-                    Filter by domain to explore the languages, frameworks, and AI tools I build
-                    with.
+                    Pick a category to filter the languages, frameworks, and tools I use.
                   </p>
 
                   {/* Interactive Liquid Glass category filter tabs */}

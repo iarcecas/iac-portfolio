@@ -15,9 +15,9 @@ export const profile = {
   name: 'Ignacio Arce Castro',
   monogram: 'IAC',
   microLabel: 'TORONTO, ON · B.COMP CS (AI) · CLASS OF 2027',
-  tagline: 'CS Student building AI tools & full-stack apps',
+  tagline: 'CS student building AI tools, web apps, and Android apps',
   heroIntro:
-    'I build hybrid AI orchestration systems, empirical evaluation pipelines, and accessible full-stack web applications grounded in measurable engineering trade-offs. Outside of software, I shoot 35mm film.',
+    'I build practical software that solves real problems — from AI tools that cut API costs, to full-stack web apps, to a real-time camera app. Outside of coding, I shoot 35mm film.',
   location: 'Toronto, ON',
   email: 'iarcecastro@gmail.com',
   links: {
@@ -28,8 +28,8 @@ export const profile = {
   gearColophon: 'Lumix GX85 · Canon AL-1 (35mm · Kodak Gold 200)',
   instagramHandle: '@shots_by_nacho',
   aboutParagraphs: [
-    'I am an Honours Computer Science student specializing in Artificial Intelligence at the University of Guelph (Dean’s Honour List), building software that bridges empirical AI research with reliable, accessible full-stack engineering.',
-    'My recent work spans hybrid cloud-local multi-agent LLM orchestration on consumer hardware and compliance-aligned community platforms built in close collaboration with real stakeholders. Away from the keyboard, I enjoy shooting 35mm analog photography.',
+    'I’m a Computer Science student specializing in AI at the University of Guelph (Dean’s Honour List). I enjoy turning tricky technical ideas into clean, easy-to-use software.',
+    'Recently, I’ve worked on pairing local and cloud AI models on a normal laptop, building a volunteer platform for United Way, creating an Android RAW camera app, and making a private Spotify history analyzer. Outside of school and code, I shoot 35mm film.',
   ],
   education: [
     {
@@ -43,7 +43,7 @@ export const profile = {
       frame: 'EDU 02',
       institution: 'Centennial College',
       credential: 'Advanced Diploma with Honours, Software Engineering Technology',
-      detail: 'Foundational full-stack & systems engineering',
+      detail: 'Software engineering & full-stack development',
       period: '2022–2025',
     },
   ] satisfies EducationEntry[],

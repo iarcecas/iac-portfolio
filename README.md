@@ -41,3 +41,8 @@ Append a new typed object to the `projects` array in `src/data/projects.ts`. Act
 - Publish directory: `dist`
 - SPA fallback redirect: `/* -> /index.html (200)`
 - Immutable caching for `/photos/*` (`Cache-Control: public, max-age=31536000, immutable`)
+
+## Things To Do
+
+- [ ] Add support for displaying pictures and screenshots of each app in the projects section.
+- [ ] Explore splitting the site into multiple pages instead of a single scrolling page, so the layout stays clean and easy to browse as more projects are added.
