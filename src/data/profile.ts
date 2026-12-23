@@ -57,6 +57,9 @@ export const profile = {
       items: [
         'Next.js',
         'React',
+        'Recharts',
+        'Zod v4',
+        'IndexedDB',
         'Jetpack Compose',
         'OpenGL ES 3.2',
         'ASP.NET Core (.NET 8)',

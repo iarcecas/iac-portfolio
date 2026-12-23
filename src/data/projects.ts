@@ -116,4 +116,52 @@ export const projects: Project[] = [
       'RawFilm processes live Android Camera2 RAW_SENSOR frames directly on the GPU using OpenGL ES 3.2 and GLSL ES 3.2 shaders—giving both the live viewfinder and final captures identical film-emulation rendering. Built with Kotlin 2.5, Jetpack Compose, Coroutines, and StateFlow, it pairs motion-rejecting multi-frame burst alignment (1×–8×) with full manual camera controls, a swipeable gallery reviewer, non-destructive re-editing, and unit tests covering color science, manual exposure math, burst alignment, and recipe serialization.',
     repoUrl: 'https://github.com/iarcecas/RawFilm',
   },
+  {
+    id: 'wavelength-spotify-analyzer',
+    frame: 'FRAME 04A',
+    title: 'Wavelength — Spotify Extended Streaming History Analyzer',
+    context: 'Personal Project · Full-Stack Web & AI Telemetry',
+    year: '2026',
+    summary:
+      'Privacy-first, client-side Spotify Extended Streaming History analyzer featuring interactive telemetry views, a 9-slide Wrapped-style Highlight Reel, zero-key artwork and 30s audio previews, and structured Gemini AI insights.',
+    metrics: [
+      {
+        value: '9-Slide',
+        label: 'Interactive Highlight Reel with 1080×1920 PNG poster export',
+      },
+      {
+        value: '0 Keys',
+        label: 'Zero-key cached artwork & 30s audio preview proxies',
+      },
+      {
+        value: '100% Local',
+        label: 'Web Worker unzip/aggregation persisted in IndexedDB',
+      },
+    ],
+    highlights: [
+      'Unzips and aggregates streaming history inside a Web Worker, persists to IndexedDB, and immediately strips ip_addr, incognito_mode, and offline fields.',
+      'Dual Simple / Deep modes with plain-English takeaways, Entity Telemetry Drawer (rank, streaks, skip timing, sparklines), batch exclusions with cleaned .zip export, and Demo-ready Gemini AI Studio.',
+    ],
+    tech: [
+      'Next.js 16',
+      'React 19',
+      'Tailwind CSS v4',
+      'motion/react',
+      'Recharts',
+      'jszip',
+      'IndexedDB',
+      '@google/genai',
+      'Zod v4',
+    ],
+    role: 'Creator & Sole Developer',
+    architecture: [
+      'Client-Side Privacy Pipeline: jszip extraction and full-history aggregation execute inside a Web Worker before persisting to IndexedDB; sensitive fields (ip_addr, incognito_mode, offline) are stripped immediately, and batch exclusions recalculate analytics and export a cleaned .zip.',
+      'Interactive Views & Telemetry: Overview (listening minutes, plays, streaks, monthly chart) plus 4 Explore modes — Obsessions (single-day binges, True Loyalty Score, first listen timeline, buried treasures), Habits (heatmap, 24-hour clock, weekday/weekend split, shuffle gauge, skip graveyard), Timeline (artist racing bar chart, 4-per-row Life Eras flow graph), and Deep Cuts (Longest Silence, adjustable 1–180m Sessions Explorer, Travel Eras with 10-day merged trips, Wrapped Blind Spot, and 9 collapsible analytics modules).',
+      'Zero-Key Media Proxies & Caching: /api/artwork chains Spotify oEmbed, iTunes, and Deezer for album art and artist portraits, while /api/preview chains iTunes and Deezer for 30s song previews with caching.',
+      'AI Studio & Highlight Reel: Structured @google/genai + Zod v4 insight cards and Deep Scan report (with keyless Demo/preview mode), Entity Telemetry Drawer for any artist or track, and a 9-slide Highlight Reel (matte charcoal, thermal iridescent gradients, film grain, Pick a Period, 30s previews, AI archetype/roast, and 1080×1920 PNG poster export).',
+    ],
+    details:
+      'Wavelength transforms raw Spotify Extended Streaming History archives into a fast, privacy-first telemetry workbench built with Next.js 16 (Turbopack), React 19, Tailwind CSS v4, motion/react, and Recharts. All archive parsing happens locally in a Web Worker with IndexedDB persistence so sensitive metadata never leaves the browser. Users start in a streamlined Simple view with plain-English headlines and can toggle Deep mode for power controls, adjustable session gaps, batch exclusions with cleaned .zip export, an Entity Telemetry Drawer, structured Gemini AI insights (with keyless Demo mode), and a 9-slide Wrapped-style Highlight Reel complete with zero-key 30s song previews and downloadable 1080×1920 PNG posters.',
+    repoUrl: 'https://github.com/iarcecas/wavelength',
+  },
 ];
