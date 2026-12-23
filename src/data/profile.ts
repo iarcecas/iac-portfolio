@@ -50,13 +50,15 @@ export const profile = {
   technicalIndex: [
     {
       label: 'Languages',
-      items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'C#', 'C', 'SQL'],
+      items: ['Python', 'Kotlin', 'TypeScript', 'JavaScript', 'Java', 'C#', 'C', 'GLSL', 'SQL'],
     },
     {
       label: 'Frameworks & Data',
       items: [
         'Next.js',
         'React',
+        'Jetpack Compose',
+        'OpenGL ES 3.2',
         'ASP.NET Core (.NET 8)',
         'Node.js',
         'PostgreSQL (Neon)',

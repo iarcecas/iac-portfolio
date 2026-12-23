@@ -78,4 +78,42 @@ export const projects: Project[] = [
     details:
       'Developed in partnership with United Way Guelph Wellington Dufferin as part of CIS*3750 Community-Engaged Engineering. Our 4-person team paired UML system analysis with Figma design integration to build and refine volunteer-matching workflows grounded in accessibility (AODA), privacy (PIPEDA), and anti-spam (CASL) compliance. Iterative stakeholder demos and live usability testing directly shaped final UX refinements across 2–3 weekly engineering check-ins.',
   },
+  {
+    id: 'rawfilm',
+    frame: 'FRAME 03A',
+    title: 'RawFilm — Real-Time Android RAW Film-Simulation Camera',
+    context: 'Personal Project · Android & GPU Graphics',
+    year: '2026',
+    summary:
+      'Android Camera2 RAW photography app running a real-time 8-pass OpenGL ES 3.2 GLSL film-simulation pipeline on live RAW_SENSOR frames, with motion-rejecting burst stacking, JPG + DNG capture, and a non-destructive shader editor.',
+    metrics: [
+      {
+        value: '8-Pass',
+        label: 'Real-time OpenGL ES 3.2 GLSL shader pipeline on GPU',
+      },
+      {
+        value: '1×–8×',
+        label: 'Motion-rejecting RAW burst stacking with JPG + DNG export',
+      },
+      {
+        value: '6 Recipes',
+        label: 'Editable JSON film looks with 0–100% live intensity blending',
+      },
+    ],
+    highlights: [
+      'Shared multi-pass GLSL pipeline for live viewfinder and still capture: Bayer demosaic, bilateral denoise, WB/EV shift, dynamic range lift, tone curve, chroma roll-off, clarity, and film grain.',
+      'Full Simple & Pro camera controls with multi-lens RAW discovery, manual ISO/shutter/diopter focus, live luminance histogram, highlight zebras, and non-destructive GLSL re-editing.',
+    ],
+    tech: ['Kotlin', 'Jetpack Compose', 'OpenGL ES 3.2', 'GLSL', 'Camera2 RAW', 'Coroutines'],
+    role: 'Creator & Sole Developer',
+    architecture: [
+      'camera/: Camera2 RAW_SENSOR controller, multi-lens RawCameraProbe, manual ISO/shutter/focus-distance controls, Multi-Zone/Center-Weighted/Spot metering, live histogram, and camera-to-sRGB color science.',
+      'pipeline/: OpenGL ES 3.2 renderer using ping-pong FBOs across 8 toggleable GLSL fragment passes (pass1_linearize_demosaic through pass6_grain_output_srgb) plus RawBurstAligner and pass_burst_merge for 4×/6×/8× stacking.',
+      'recipes/: kotlinx.serialization JSON repository powering 6 built-in looks (Classic Chrome Warm, Classic Cuban Negative, Kodachrome 64, Kodak Portra 400 v2, Pacific Blues, Reggie’s Portra) with live editing, sharing, and bypass.',
+      'storage/ & ui/: Background capture worker exporting JPG or JPG + DNG via MediaStoreSaver with AndroidX ExifInterface metadata, paired with Jetpack Compose Material 3 ShotReviewScreen, PhotoEditorScreen, and SettingsScreen.',
+    ],
+    details:
+      'RawFilm processes live Android Camera2 RAW_SENSOR frames directly on the GPU using OpenGL ES 3.2 and GLSL ES 3.2 shaders—giving both the live viewfinder and final captures identical film-emulation rendering. Built with Kotlin 2.5, Jetpack Compose, Coroutines, and StateFlow, it pairs motion-rejecting multi-frame burst alignment (1×–8×) with full manual camera controls, a swipeable gallery reviewer, non-destructive re-editing, and unit tests covering color science, manual exposure math, burst alignment, and recipe serialization.',
+    repoUrl: 'https://github.com/iarcecas/RawFilm',
+  },
 ];

@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Github } from 'lucide-react';
 import type { Project } from '../data/projects';
 import { LiquidGlassCard } from './LiquidGlassCard';
 import { Reveal } from './Reveal';
@@ -56,10 +56,25 @@ export function ProjectsSection({ projects, onSelectProject }: ProjectsSectionPr
                     </span>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-brand transition-all duration-300 group-hover:bg-brand-solid group-hover:text-white dark:border-white/15 dark:bg-white/10 dark:group-hover:bg-brand-solid dark:group-hover:text-white">
-                    <span>Case Study</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(event) => event.stopPropagation()}
+                        aria-label={`View ${project.title} on GitHub`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/80 px-3 py-1.5 text-xs font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand dark:border-white/15 dark:bg-white/10"
+                      >
+                        <Github className="h-3.5 w-3.5" />
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-brand transition-all duration-300 group-hover:bg-brand-solid group-hover:text-white dark:border-white/15 dark:bg-white/10 dark:group-hover:bg-brand-solid dark:group-hover:text-white">
+                      <span>Case Study</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
                 </div>
 
                 {/* Title & summary */}
